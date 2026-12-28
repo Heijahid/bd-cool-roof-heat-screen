@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BD Cool Roof Heat Screen</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(160deg,#fff7ed,#fef3c7 45%,#ecfccb);color:#292524}main{max-width:1080px;margin:auto;padding:28px}h1{font-size:42px;margin:8px 0}.sub{color:#57534e;max-width:760px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}.card{background:rgba(255,255,255,.82);border:1px solid #fed7aa;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(154,52,18,.08)}label{display:block;font-size:13px;color:#78716c;margin:12px 0 5px}input{width:100%;padding:11px;border:1px solid #fdba74;border-radius:12px;background:#fffbeb}.big{font-size:34px;font-weight:800;color:#9a3412}.pill{display:inline-block;background:#ffedd5;color:#9a3412;padding:6px 12px;border-radius:999px;font-weight:700}button{background:#ea580c;color:white;border:0;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}.bar{height:14px;background:#ffedd5;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#f59e0b,#65a30d);width:50%}
+</style></head><body><main><span class="pill">Bangladesh · Building Physics · Screening</span><h1>Cool Roof Heat Screen</h1><p class="sub">How much heat, electricity and money can a reflective roof coating save a Dhaka building? Adjust the inputs — results update instantly. Illustrative screening only, not a substitute for energy modelling.</p>
+<div class="grid"><section class="card"><h2>Inputs</h2>
+<label>Roof area (m²)</label><input id="area" type="number" value="120">
+<label>Old albedo (0–1)</label><input id="ao" type="number" step=".05" value=".25">
+<label>New albedo (0–1)</label><input id="an" type="number" step=".05" value=".75">
+<label>Solar (kWh/m²/day)</label><input id="solar" type="number" step=".1" value="4.8">
+<label>Electricity tariff (BDT/kWh)</label><input id="tariff" type="number" value="10">
+<label>Coating cost (BDT/m²)</label><input id="cost" type="number" value="450">
+<p><button onclick="preset()">Severe heat preset</button></p></section>
+<section class="card"><h2>Results</h2><p>Electricity saved / year</p><div class="big" id="elec">—</div><p>Payback</p><div class="big" id="pay">—</div><p>Peak indoor temp. reduction (indicative)</p><div class="big" id="dt">—</div><div class="bar"><div class="fill" id="fill"></div></div><p id="money"></p><p id="co2"></p></section>
+<section class="card"><h2>Why it matters</h2><p>Dark concrete roofs absorb most sunlight. Raising albedo cuts absorbed heat before it reaches top-floor rooms — often the hottest flats in Bangladesh. This tool compares that gain against coating cost, with the same equations as the Python model.</p><p><b>Method:</b> absorbed-solar reduction × transfer factor ÷ AC COP. Synthetic/illustrative defaults.</p></section></div>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){let area=+$('area').value,ao=+$('ao').value,an=+$('an').value,solar=+$('solar').value,tariff=+$('tariff').value,costm=+$('cost').value;
+let d=Math.max(0,an-ao),absorbed=area*solar*300*d,indoor=absorbed*.08,elec=indoor/3,money=elec*tariff,cost=area*costm,pay=money?cost/money:Infinity,dt=Math.min(9*d,8);
+$('elec').textContent=Math.round(elec).toLocaleString()+' kWh';$('pay').textContent=isFinite(pay)?pay.toFixed(1)+' years':'—';$('dt').textContent=dt.toFixed(1)+' °C';$('fill').style.width=Math.min(100,dt/8*100)+'%';$('money').textContent='Money saved: ৳'+Math.round(money).toLocaleString()+' / year · Coating cost ৳'+Math.round(cost).toLocaleString();$('co2').textContent='CO₂ avoided ≈ '+Math.round(elec*.67).toLocaleString()+' kg/year';}
+function preset(){$('ao').value=.15;$('an').value=.85;$('solar').value=5.4;calc()}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></main></body></html>

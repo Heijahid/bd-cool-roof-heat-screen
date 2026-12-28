@@ -1,0 +1,4 @@
+name,area,albedo_old,albedo_new
+synthetic-school,300,0.2,0.8
+synthetic-flat,120,0.25,0.75
+synthetic-warehouse,800,0.3,0.7
